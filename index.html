@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KAISOUL COOK - Trải Nghiệm Nấu Ăn Chuyên Nghiệp</title>
+
+  <!-- PWA & Meta Tags -->
+  <link rel="manifest" href="pwa/manifest.webmanifest">
+  <meta name="theme-color" content="#1e293b">
+
+  <!-- Inter & Font Awesome Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Style Sheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- JavaScript Scripts -->
+  <script src="js/app.js" defer></script>
+  <script src="js/recipes.js" defer></script>
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen" class="loading-overlay" aria-live="polite">
+    <div class="spinner"></div>
+    <p>Đang tải KAISOUL COOK...</p>
+  </div>
+
+  <!-- Header -->
+  <header class="main-header">
+    <div class="header-container">
+      <a href="index.html" class="brand-logo" aria-label="Trang chủ KAISOUL COOK">
+        <i class="fa-solid fa-utensils logo-icon" aria-hidden="true"></i>
+        <span class="logo-text">KAISOUL <span>COOK</span></span>
+      </a>
+      <div class="header-actions">
+        <a href="login.html" class="user-btn" aria-label="Đăng nhập tài khoản">
+          <i class="fa-regular fa-circle-user" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="main-content">
+
+    <!-- Search Section -->
+    <section class="search-section" aria-label="Tìm kiếm món ăn">
+      <form action="recipes.html" method="GET" class="search-form" role="search">
+        <div class="search-input-wrapper">
+          <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+          <input type="search" name="q" placeholder="Hôm nay bạn muốn nấu gì?" autocomplete="off" aria-label="Tìm kiếm công thức nấu ăn">
+          <button type="submit" class="search-submit-btn">Tìm</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Categories horizontal scroll -->
+    <section class="categories-section" aria-label="Danh mục món ăn">
+      <div class="section-header">
+        <h2>Danh mục</h2>
+        <a href="recipes.html" class="view-all-link">Xem tất cả <i class="fa-solid fa-angle-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="categories-scroll">
+        <a href="recipes.html?category=mon-chinh" class="category-chip active">
+          <i class="fa-solid fa-drumstick-bite" aria-hidden="true"></i>
+          <span>Món chính</span>
+        </a>
+        <a href="recipes.html?category=an-sang" class="category-chip">
+          <i class="fa-solid fa-egg" aria-hidden="true"></i>
+          <span>Ăn sáng</span>
+        </a>
+        <a href="recipes.html?category=mon-canh" class="category-chip">
+          <i class="fa-solid fa-bowl-rice" aria-hidden="true"></i>
+          <span>Món canh</span>
+        </a>
+        <a href="recipes.html?category=trang-mieng" class="category-chip">
+          <i class="fa-solid fa-cake-candles" aria-hidden="true"></i>
+          <span>Tráng miệng</span>
+        </a>
+        <a href="recipes.html?category=do-uong" class="category-chip">
+          <i class="fa-solid fa-mug-hot" aria-hidden="true"></i>
+          <span>Đồ uống</span>
+        </a>
+        <a href="recipes.html?category=an-kieng" class="category-chip">
+          <i class="fa-solid fa-carrot" aria-hidden="true"></i>
+          <span>Ăn kiêng</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Featured Recipe Section -->
+    <section class="recipe-section" aria-label="Món ăn nổi bật">
+      <div class="section-header">
+        <h2>Món nổi bật</h2>
+      </div>
+      <div class="featured-card">
+        <div class="featured-img-wrapper">
+          <a href="recipe.html?id=1" class="img-link" aria-label="Chi tiết Bò Bít Tết Sốt Tiêu Đen Chuẩn Vị">
+            <img src="assets/images/placeholder.jpg" alt="Món Bò Bít Tết Sốt Tiêu Đen Chuẩn Vị" loading="lazy">
+          </a>
+          <span class="badge badge-primary">Nổi bật</span>
+          <button type="button" class="fav-btn" aria-label="Thêm vào danh sách yêu thích" data-recipe-id="1">
+            <i class="fa-regular fa-heart" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="featured-info">
+          <div class="meta-tags">
+            <span class="tag"><i class="fa-regular fa-clock" aria-hidden="true"></i> 45 phút</span>
+            <span class="tag"><i class="fa-solid fa-fire" aria-hidden="true"></i> Dễ</span>
+          </div>
+          <h3 class="featured-title"><a href="recipe.html?id=1">Bò Bít Tết Sốt Tiêu Đen Chuẩn Vị</a></h3>
+          <p class="featured-desc">Món bò bít tết mềm mọng kết hợp sốt tiêu đen đậm đà cho bữa tối sang trọng.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest Recipes Grid -->
+    <section class="recipe-section" aria-label="Món mới nhất">
+      <div class="section-header">
+        <h2>Món mới nhất</h2>
+        <a href="recipes.html?sort=newest" class="view-all-link">Xem tất cả <i class="fa-solid fa-angle-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="recipe-grid">
+
+        <!-- Recipe Card 1 -->
+        <article class="recipe-card">
+          <div class="card-img-wrapper">
+            <a href="recipe.html?id=2" class="img-link" aria-label="Chi tiết Phở Bò Truyền Thống Hà Nội">
+              <img src="assets/images/placeholder.jpg" alt="Món Phở Bò Truyền Thống Hà Nội" loading="lazy">
+            </a>
+            <button type="button" class="fav-btn" aria-label="Thêm vào danh sách yêu thích" data-recipe-id="2">
+              <i class="fa-regular fa-heart" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="card-content">
+            <span class="card-category">Món chính</span>
+            <h3 class="card-title"><a href="recipe.html?id=2">Phở Bò Truyền Thống Hà Nội</a></h3>
+            <div class="card-footer">
+              <span class="time"><i class="fa-regular fa-clock" aria-hidden="true"></i> 120 phút</span>
+              <span class="rating"><i class="fa-solid fa-star" aria-hidden="true"></i> 4.9</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Recipe Card 2 -->
+        <article class="recipe-card">
+          <div class="card-img-wrapper">
+            <a href="recipe.html?id=3" class="img-link" aria-label="Chi tiết Salad Ức Gà Sốt Sữa Chua">
+              <img src="assets/images/placeholder.jpg" alt="Món Salad Ức Gà Sốt Sữa Chua" loading="lazy">
+            </a>
+            <button type="button" class="fav-btn" aria-label="Thêm vào danh sách yêu thích" data-recipe-id="3">
+              <i class="fa-regular fa-heart" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="card-content">
+            <span class="card-category">Ăn kiêng</span>
+            <h3 class="card-title"><a href="recipe.html?id=3">Salad Ức Gà Sốt Sữa Chua</a></h3>
+            <div class="card-footer">
+              <span class="time"><i class="fa-regular fa-clock" aria-hidden="true"></i> 15 phút</span>
+              <span class="rating"><i class="fa-solid fa-star" aria-hidden="true"></i> 4.7</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Favorite Recipes Grid -->
+    <section class="recipe-section mb-bottom-nav" aria-label="Món được yêu thích nhất">
+      <div class="section-header">
+        <h2>Món được yêu thích</h2>
+        <a href="recipes.html?sort=popular" class="view-all-link">Xem tất cả <i class="fa-solid fa-angle-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="recipe-grid">
+
+        <!-- Recipe Card 3 -->
+        <article class="recipe-card">
+          <div class="card-img-wrapper">
+            <a href="recipe.html?id=4" class="img-link" aria-label="Chi tiết Bánh Tiramisu Ý Chuẩn Vị">
+              <img src="assets/images/placeholder.jpg" alt="Món Bánh Tiramisu Ý Chuẩn Vị" loading="lazy">
+            </a>
+            <button type="button" class="fav-btn" aria-label="Thêm vào danh sách yêu thích" data-recipe-id="4">
+              <i class="fa-regular fa-heart" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="card-content">
+            <span class="card-category">Tráng miệng</span>
+            <h3 class="card-title"><a href="recipe.html?id=4">Bánh Tiramisu Ý Chuẩn Vị</a></h3>
+            <div class="card-footer">
+              <span class="time"><i class="fa-regular fa-clock" aria-hidden="true"></i> 30 phút</span>
+              <span class="rating"><i class="fa-solid fa-star" aria-hidden="true"></i> 5.0</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Recipe Card 4 -->
+        <article class="recipe-card">
+          <div class="card-img-wrapper">
+            <a href="recipe.html?id=5" class="img-link" aria-label="Chi tiết Trà Đào Cam Sả Giải Nhiệt">
+              <img src="assets/images/placeholder.jpg" alt="Món Trà Đào Cam Sả Giải Nhiệt" loading="lazy">
+            </a>
+            <button type="button" class="fav-btn" aria-label="Thêm vào danh sách yêu thích" data-recipe-id="5">
+              <i class="fa-regular fa-heart" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="card-content">
+            <span class="card-category">Đồ uống</span>
+            <h3 class="card-title"><a href="recipe.html?id=5">Trà Đào Cam Sả Giải Nhiệt</a></h3>
+            <div class="card-footer">
+              <span class="time"><i class="fa-regular fa-clock" aria-hidden="true"></i> 10 phút</span>
+              <span class="rating"><i class="fa-solid fa-star" aria-hidden="true"></i> 4.8</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Fixed Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Điều hướng chính">
+    <a href="index.html" class="nav-item active">
+      <i class="fa-solid fa-house" aria-hidden="true"></i>
+      <span>Trang chủ</span>
+    </a>
+    <a href="recipes.html" class="nav-item">
+      <i class="fa-solid fa-utensils" aria-hidden="true"></i>
+      <span>Công thức</span>
+    </a>
+    <a href="favorites.html" class="nav-item">
+      <i class="fa-regular fa-heart" aria-hidden="true"></i>
+      <span>Yêu thích</span>
+    </a>
+    <a href="shopping-list.html" class="nav-item">
+      <i class="fa-solid fa-basket-shopping" aria-hidden="true"></i>
+      <span>Đi chợ</span>
+    </a>
+    <a href="profile.html" class="nav-item">
+      <i class="fa-regular fa-user" aria-hidden="true"></i>
+      <span>Tài khoản</span>
+    </a>
+  </nav>
+
+</body>
+  </html>
+  
